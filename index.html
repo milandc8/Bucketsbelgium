@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bucketsbelgium</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="icon" type="image/png" href="favicon/bb zwart.png">
+    <script type="text/javascript" src="js/phaser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="site-header">
+        <img src="assets/images/bb wit.png" alt="Buckets Logo" class="site-logo">
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">The Perfect Basketball Shot</h1>
+            <p class="hero-subtitle">The perfect shot is a balance of precision, rhythm, and confidence. From the release to the follow-through, every detail matters. Master the art, trust your form, and let the ball find its way home nothing but net.</p>
+            <button class="quiz-button" onclick="window.location.href='#start-screen'">TRY OUR BUCKETS QUIZ!</button>
+        </div>
+    </section>
+
+    <div id="start-screen" class="start-container">
+        <h1>BUCKETS GUESS THE SHOOTER QUIZ!</h1>
+        <img src="assets/images/startpagina.jpg" alt="startpagina">
+        <button id="start-button">START THE QUIZ!</button>
+    </div>
+
+    <div>
+        <div class="buckets-bar buckets-left"></div>
+        <div class="buckets-bar buckets-right"></div>
+    </div>
+
+    <div id="quiz-container" class="quiz-container" style="display: none;">
+        <h1>GUESS THE SHOOTER</h1>
+        
+        <div class="header">
+            <span id="timer">Time left: 10s</span>
+            <span id="question-number">Question 1 of 10</span>
+        </div>
+
+        <img id="player-image" src="" alt="Speler">
+        
+        <h2 id="question"></h2>
+
+        <div class="options" id="options"></div>
+
+        <p id="result"></p>
+    </div>
+
+    <div class="historicshots">
+        <h1>GREATEST SHOTS IN NBA HISTORY</h1>
+        <div class="carousel-container">
+            <button class="arrow prev">&#10094;</button>
+            <div class="carousel">
+                <div class="slide">
+                    <p class="description">Michael Jordan's "The Shot" - 1989 Playoffs</p>
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/MlzL6bT1C2U?si=9rUScWhq6xo643Vq" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <div class="slide">
+                    <p class="description">Ray Allen's clutch three pointer - 2013 Finals</p>
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/-C_UltgAbuc?si=YI9cy2zUHUO4ZIef" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <div class="slide">
+                    <p class="description">Kawhi Leonard's Game 7 buzzer beater - 2019</p>
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/_NKzykMuLQ4?si=w6M-nl3LxgBrbAPD" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </div>
+            <button class="arrow next">&#10095;</button>
+        </div>
+    </div>
+
+
+        <div class="tracker-container">
+            <h2>BASKETBALL 3P STAT TRACKER</h2>
+    
+            <div class="input-section">
+                <label for="your3PM">Your made 3P shots:</label>
+                <input type="number" id="your3PM" placeholder="Enter amount">
+                <button onclick="compareStats()">Compare</button>
+            </div>
+            <div id="comparisonResult"></div>
+    
+            <div class="input-section">
+                <label for="gamesInput">Number of games to reach 4017 3PM:</label>
+                <input type="number" id="gamesInput" placeholder="Enter games">
+                <button onclick="calculate3PPG()">Calculate</button>
+            </div>
+            <div id="calculationResult"></div>
+    
+            <h3>Top 10 All-Time 3P Leaders</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Player</th>
+                        <th>Team</th>
+                        <th>3PM</th>
+                        <th>3PA</th>
+                        <th>3P%</th>
+                        <th>Games</th>
+                        <th>Points</th>
+                        <th>Rebounds</th>
+                        <th>Assists</th>
+                    </tr>
+                </thead>
+                <tbody id="playerTable"></tbody>
+            </table>
+        </div>
+
+        <div id="game-container">
+            <h2>Buckets Shooting Game</h2>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-top">
+                    <div class="footer-column">
+                        <h3>BUCKETS</h3>
+                        <p>The perfect shot is a balance of precision, rhythm, and confidence. From the release to the follow-through, every detail matters. Master the art, trust your form, and let the ball find its way home nothing but net.</p>
+                    </div>
+        
+                    <div class="footer-column">
+                        <h3>GREATEST SHOTS IN NBA HISTORY</h3>
+                        <ul>
+                            <li><a href="#">THE SHOT - MJ</a></li>
+                            <li><a href="#">MIAMI - RAY ALLEN</a></li>
+                            <li><a href="#">TORONTO - KAWHI</a></li>
+                        </ul>
+                    </div>
+        
+                    <div class="footer-column">
+                        <h3>SHOOTING STATISTICS</h3>
+                        <ul>
+                            <li><a href="#">COMPARE</a></li>
+                            <li><a href="#">CALCULATE</a></li>
+                            <li><a href="#">STATS</a></li>
+                        </ul>
+                    </div>
+                </div>
+        
+        
+                <div class="footer-bottom">
+                    <div class="footer-column">
+                        <h3>SHOOTING GEAR</h3>
+                        <ul>
+                            <li><a href="#">SHOOTING SLEEVE</a></li>
+                            <li><a href="#">BASKETBALLS</a></li>
+                            <li><a href="#">SHOES</a></li>
+                        </ul>
+                    </div>
+        
+                    <div class="footer-column">
+                        <h3>SOCIAL MEDIA</h3>
+                        <div class="social-icons">
+                            <a href="#"><img src="assets/images/spotify.png" alt="Spotify"></a>
+                            <a href="#"><img src="assets/images/youtube.png" alt="YouTube"></a>
+                            <a href="#"><img src="assets/images/instagram.png" alt="Instagram"></a>
+                            <a href="#"><img src="assets/images/x.png" alt="Twitter"></a>
+                            <a href="#"><img src="assets/images/facebook.png" alt="Facebook"></a>
+                            <a href="#"><img src="assets/images/tiktok.png" alt="TikTok"></a>
+                        </div>
+                    </div>
+        
+                    <div class="footer-column">
+                        <h3>SAFE PAYMENTS</h3>
+                        <div class="payment-icons">
+                            <img src="assets/images/mastercard.png" alt="Mastercard">
+                            <img src="assets/images/visa.png" alt="Visa">
+                            <img src="assets/images/paypal.png" alt="PayPal">
+                            <img src="assets/images/applepay.png" alt="Apple Pay">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="footer-credits">
+                <p>© BUCKETS 2025</p>
+                <p>WEBSITE BY: MILAN DE CLERCQ</p>
+            </div>
+        </footer>
+    <script src="js/main.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
